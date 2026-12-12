@@ -1,0 +1,88 @@
+﻿@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 42 45% 98%;
+  --foreground: 160 24% 12%;
+  --card: 0 0% 100%;
+  --card-foreground: 160 24% 12%;
+  --primary: 153 52% 24%;
+  --primary-foreground: 40 33% 98%;
+  --muted: 42 28% 94%;
+  --muted-foreground: 160 9% 40%;
+  --border: 42 20% 86%;
+  --ring: 153 52% 28%;
+  --destructive: 0 72% 45%;
+  --destructive-foreground: 0 0% 100%;
+  --radius: 0.9rem;
+}
+
+* { border-color: hsl(var(--border)); }
+html { scroll-behavior: smooth; }
+body {
+  background: #FAFAFA;
+  color: hsl(var(--foreground));
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  text-rendering: optimizeLegibility;
+}
+a { color: inherit; text-decoration: none; }
+::selection { background: rgba(245, 196, 81, 0.28); }
+
+@layer utilities {
+  .surface { @apply rounded-2xl border bg-white/90 shadow-sm shadow-emerald-900/[0.03]; }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@keyframes snow-drift {
+  0% { transform: translateY(0px) translateX(0px); opacity: 0; }
+  10% { opacity: .55; }
+  100% { transform: translateY(-120px) translateX(30px); opacity: 0; }
+}
+@keyframes floaty {
+  0%,100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes cta-shimmer {
+  0% { transform: translateX(-140%) skewX(-18deg); opacity: 0; }
+  20% { opacity: .35; }
+  100% { transform: translateX(220%) skewX(-18deg); opacity: 0; }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+.marquee-track:hover { animation-play-state: paused; }
+.hero-snow span {
+  position: absolute;
+  bottom: -10px;
+  width: 6px; height: 6px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.55);
+  filter: blur(0.5px);
+  animation: snow-drift linear infinite;
+}
+.cta-shimmer {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.cta-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: -20% -40%;
+  background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,0.0) 42%, rgba(255,246,214,0.75) 50%, rgba(255,255,255,0.0) 58%, transparent 65%);
+  transform: translateX(-140%) skewX(-18deg);
+  animation: cta-shimmer 2.8s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+.cta-shimmer > * { position: relative; z-index: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track, .hero-snow span, .cta-shimmer::after { animation: none !important; }
+  html { scroll-behavior: auto; }
+}
