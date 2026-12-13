@@ -49,6 +49,9 @@ This repo is scaffolded from:
    - `supabase/migrations/0006_questions_allow_multiple.sql` (Q&A constraints/indexes)
    - `supabase/migrations/0007_participant_claim_tokens.sql` (CSV import claim tokens + atomic claim-completion RPC)
    - `supabase/migrations/0008_auth_profile_phone_otp.sql` (adds `profiles.phone` column; safe to apply)
+   - `supabase/migrations/0009_manual_matching.sql` (manual draw persistence RPC)
+   - `supabase/migrations/0010_public_join_access.sql` (public invite/join privileges + safe room RPC)
+   - `supabase/migrations/0011_service_role_grants.sql` (grants `service_role` table privileges; required for server-side match/token lookups)
    - Run them in the Supabase SQL Editor (or via Supabase CLI migrations). These create tables (`profiles`, `rooms`, `participants`, `wishlists`, `exclusions`, `assignments`, `match_tokens`, `questions`, `audit_logs`, `participant_claim_tokens`), constraints/indexes, RLS, and server-only RPCs.
 5. Configure Supabase Auth (v1.0):
    - Enable **Google** provider in Supabase Auth and configure Google OAuth credentials.
